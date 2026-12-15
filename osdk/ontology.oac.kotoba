@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-6130
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.satellitenetworkoperator.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6130")
+  (:iri-base "https://itonami.cloud/ns/satellite-network-operator#")
+
+  (class :satellite-network-operator/SubscriberTerminal
+    (:extends [:kotoba/Resource])
+    (:implements [:satellite-network-operator/DomainGovernedArtifact])
+    (:primary-key :satellite-network-operator/entityId)
+    (:required [:satellite-network-operator/entityId :satellite-network-operator/terminalSerial :satellite-network-operator/subscriberName :satellite-network-operator/identityVerified :satellite-network-operator/provisionedAt :satellite-network-operator/beamCapacityKbps])
+    (:invariant "All subscriber provisioning and capacity allocation actions must be authorized under a valid SatelliteOperatingLicense.")
+    (:meaning "governor"))
+
+  (class :satellite-network-operator/TransponderCapacity
+    (:extends [:kotoba/Resource])
+    (:implements [:satellite-network-operator/DomainGovernedArtifact])
+    (:primary-key :satellite-network-operator/entityId)
+    (:required [:satellite-network-operator/entityId :satellite-network-operator/transponderId :satellite-network-operator/totalCapacityKbps :satellite-network-operator/allocatedCapacityKbps :satellite-network-operator/orbitalSlot :satellite-network-operator/frequencyBand])
+    (:invariant "No TransponderCapacity may be allocated to a ServiceSubscription if an open ItuCoordinationRecord dispute exists for the associated orbital")
+    (:meaning "regulatory-gate"))
+
+  (class :satellite-network-operator/ItuCoordinationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:satellite-network-operator/DomainGovernedArtifact])
+    (:primary-key :satellite-network-operator/entityId)
+    (:required [:satellite-network-operator/entityId :satellite-network-operator/ituFilingNumber :satellite-network-operator/coordinationStatus :satellite-network-operator/disputeOpen :satellite-network-operator/filedAt :satellite-network-operator/resolutionDeadline])
+    (:invariant "A SubscriberTerminal cannot be provisioned unless identityVerified is true.")
+    (:meaning "identity-verification"))
+
+  (class :satellite-network-operator/ServiceSubscription
+    (:extends [:kotoba/Resource])
+    (:implements [:satellite-network-operator/DomainGovernedArtifact])
+    (:primary-key :satellite-network-operator/entityId)
+    (:required [:satellite-network-operator/entityId :satellite-network-operator/subscriptionTier :satellite-network-operator/monthlyFeeUsd :satellite-network-operator/serviceActive :satellite-network-operator/startedAt :satellite-network-operator/expiresAt])
+    (:invariant "The sum of allocatedCapacityKbps across all ServiceSubscriptions linked to a TransponderCapacity must not exceed totalCapacityKbps.")
+    (:meaning "audit-ledger"))
+
+  (class :satellite-network-operator/SatelliteOperatingLicense
+    (:extends [:kotoba/Resource])
+    (:implements [:satellite-network-operator/DomainGovernedArtifact])
+    (:primary-key :satellite-network-operator/entityId)
+    (:required [:satellite-network-operator/entityId :satellite-network-operator/licenseNumber :satellite-network-operator/issuingAuthority :satellite-network-operator/validFrom :satellite-network-operator/validUntil :satellite-network-operator/licenseActive])
+    (:invariant "A ServiceSubscription must be suspended before its expiresAt timestamp if serviceActive remains true past expiration.")
+    (:meaning "lifecycle-manager"))
+
+  (class :satellite-network-operator/ServiceSuspension
+    (:extends [:kotoba/Resource])
+    (:implements [:satellite-network-operator/DomainGovernedArtifact])
+    (:primary-key :satellite-network-operator/entityId)
+    (:required [:satellite-network-operator/entityId :satellite-network-operator/suspensionReason :satellite-network-operator/initiatedAt :satellite-network-operator/resolvedAt :satellite-network-operator/isResolved :satellite-network-operator/affectedTerminals])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record of service suspension events triggered by regulatory, technical, or contractual conditions affecting subscriber connectivity."))
+
+  (relation :satellite-network-operator/subscriberHasTerminal
+    (:from :satellite-network-operator/SubscriberTerminal)
+    (:to :satellite-network-operator/ServiceSubscription)
+    (:foreign-key :satellite-network-operator/entityId))
+
+  (relation :satellite-network-operator/subscriptionUsesCapacity
+    (:from :satellite-network-operator/ServiceSubscription)
+    (:to :satellite-network-operator/TransponderCapacity)
+    (:foreign-key :satellite-network-operator/entityId))
+
+  (relation :satellite-network-operator/capacityRequiresCoordination
+    (:from :satellite-network-operator/TransponderCapacity)
+    (:to :satellite-network-operator/ItuCoordinationRecord)
+    (:foreign-key :satellite-network-operator/entityId))
+
+  (relation :satellite-network-operator/licenseGovernsOperations
+    (:from :satellite-network-operator/SatelliteOperatingLicense)
+    (:to :satellite-network-operator/TransponderCapacity)
+    (:foreign-key :satellite-network-operator/entityId))
+
+  (relation :satellite-network-operator/suspensionAffectsSubscription
+    (:from :satellite-network-operator/ServiceSuspension)
+    (:to :satellite-network-operator/ServiceSubscription)
+    (:foreign-key :satellite-network-operator/entityId))
+
+  (action :satellite-network-operator/provision-subscriber-terminal
+    (:target :satellite-network-operator/SubscriberTerminal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create and provision a new subscriber terminal record, verifying subscriber identity and assigning initial beam capacity."))
+
+  (action :satellite-network-operator/allocate-transponder-capacity
+    (:target :satellite-network-operator/TransponderCapacity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Allocate additional transponder or beam capacity to a subscriber, checking against orbital-slot and frequency coordination constraints."))
+
+  (action :satellite-network-operator/file-itu-coordination
+    (:target :satellite-network-operator/ItuCoordinationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a new ITU frequency or orbital-slot coordination filing for the operator's satellite network."))
+
+  (action :satellite-network-operator/suspend-subscriber-service
+    (:target :satellite-network-operator/ServiceSubscription)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate a service suspension for a subscriber due to regulatory, technical, or contractual conditions."))
+
+  (action :satellite-network-operator/resolve-service-suspension
+    (:target :satellite-network-operator/ServiceSuspension)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a service suspension as resolved and restore subscriber connectivity."))
+
+  (action :satellite-network-operator/renew-satellite-license
+    (:target :satellite-network-operator/SatelliteOperatingLicense)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Renew the satellite operating license before expiration, updating validity dates and confirming regulatory compliance."))
+
+)
