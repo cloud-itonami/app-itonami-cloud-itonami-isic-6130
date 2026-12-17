@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ServiceSubscription } from './ServiceSubscription.js';
+import type { Isic6130ConceptNode } from './Isic6130ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ServiceSuspension {
+export namespace Isic6130CrosswalkEdge {
   export type PropertyKeys =
-    | 'affectedTerminals'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'initiatedAt'
-    | 'isResolved'
-    | 'resolvedAt'
-    | 'suspensionReason'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly affectedSubscriptions: ServiceSubscription.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic6130ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AffectedTerminals'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly affectedTerminals: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +58,15 @@ export namespace ServiceSuspension {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace ServiceSuspension {
     /**
      *   property status: active
      *
-     *   display name: 'InitiatedAt'
+     *   display name: 'MappingRelation'
      */
-    readonly initiatedAt: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsResolved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isResolved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResolvedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly resolvedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SuspensionReason'
+     *   display name: 'TargetConceptCode'
      */
-    readonly suspensionReason: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace ServiceSuspension {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ServiceSuspension, ServiceSuspension.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6130CrosswalkEdge, Isic6130CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceSuspension.Props = keyof ServiceSuspension.Props,
-  > = $Osdk.Instance<ServiceSuspension, OPTIONS, K>;
+    K extends keyof Isic6130CrosswalkEdge.Props = keyof Isic6130CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic6130CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceSuspension.Props = keyof ServiceSuspension.Props,
+    K extends keyof Isic6130CrosswalkEdge.Props = keyof Isic6130CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ServiceSuspension extends $ObjectTypeDefinition {
+export interface Isic6130CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ServiceSuspension';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic6130CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ServiceSuspension.ObjectSet;
-    props: ServiceSuspension.Props;
-    linksType: ServiceSuspension.Links;
-    strictProps: ServiceSuspension.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ServiceSuspension';
-    description: 'A record of service suspension events triggered by regulatory, technical, or contractual conditions affecting subscriber connectivity.';
-    displayName: 'Service Suspension';
+    objectSet: Isic6130CrosswalkEdge.ObjectSet;
+    props: Isic6130CrosswalkEdge.Props;
+    linksType: Isic6130CrosswalkEdge.Links;
+    strictProps: Isic6130CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic6130CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-6130 concepts to external registries.';
+    displayName: 'ISIC-6130 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,30 @@ export interface ServiceSuspension extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      affectedSubscriptions: $ObjectMetadata.Link<ServiceSubscription, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic6130ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AffectedTerminals'
+       *   display name: 'CanonicalTargetId'
        */
-      affectedTerminals: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,15 @@ export interface ServiceSuspension extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface ServiceSuspension extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InitiatedAt'
+       *   display name: 'MappingRelation'
        */
-      initiatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsResolved'
+       *   display name: 'OntologyVerificationState'
        */
-      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResolvedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      resolvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SuspensionReason'
+       *   display name: 'TargetConceptCode'
        */
-      suspensionReason: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface ServiceSuspension extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ServiceSuspension';
+    rid: 'ri.Isic6130CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ServiceSuspension = {
+export const Isic6130CrosswalkEdge = {
   type: 'object',
-  apiName: 'ServiceSuspension',
+  apiName: 'Isic6130CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ServiceSuspension',
+    rid: 'ri.Isic6130CrosswalkEdge',
   },
-} satisfies ServiceSuspension & { internalDoNotUseMetadata: { rid: string } } as ServiceSuspension;
+} satisfies Isic6130CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic6130CrosswalkEdge;
