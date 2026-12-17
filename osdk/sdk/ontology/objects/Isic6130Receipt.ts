@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ServiceSubscription } from './ServiceSubscription.js';
+import type { Isic6130SchemeEntry } from './Isic6130SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SubscriberTerminal {
+export namespace Isic6130Receipt {
   export type PropertyKeys =
-    | 'beamCapacityKbps'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'identityVerified'
-    | 'provisionedAt'
-    | 'subscriberName'
-    | 'terminalSerial'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly serviceSubscriptions: ServiceSubscription.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic6130SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BeamCapacityKbps'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly beamCapacityKbps: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace SubscriberTerminal {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +70,39 @@ export namespace SubscriberTerminal {
     /**
      *   property status: active
      *
-     *   display name: 'IdentityVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly identityVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProvisionedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly provisionedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SubscriberName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly subscriberName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TerminalSerial'
+     *   display name: 'RootCid'
      */
-    readonly terminalSerial: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace SubscriberTerminal {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SubscriberTerminal, SubscriberTerminal.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6130Receipt, Isic6130Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SubscriberTerminal.Props = keyof SubscriberTerminal.Props,
-  > = $Osdk.Instance<SubscriberTerminal, OPTIONS, K>;
+    K extends keyof Isic6130Receipt.Props = keyof Isic6130Receipt.Props,
+  > = $Osdk.Instance<Isic6130Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SubscriberTerminal.Props = keyof SubscriberTerminal.Props,
+    K extends keyof Isic6130Receipt.Props = keyof Isic6130Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SubscriberTerminal extends $ObjectTypeDefinition {
+export interface Isic6130Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SubscriberTerminal';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic6130Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SubscriberTerminal.ObjectSet;
-    props: SubscriberTerminal.Props;
-    linksType: SubscriberTerminal.Links;
-    strictProps: SubscriberTerminal.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SubscriberTerminal';
-    description: "A VSAT or satellite-phone terminal device provisioned to a subscriber under the operator's satellite operating license.";
-    displayName: 'Subscriber Terminal';
+    objectSet: Isic6130Receipt.ObjectSet;
+    props: Isic6130Receipt.Props;
+    linksType: Isic6130Receipt.Links;
+    strictProps: Isic6130Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic6130Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-6130.';
+    displayName: 'ISIC-6130 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface SubscriberTerminal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      serviceSubscriptions: $ObjectMetadata.Link<ServiceSubscription, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic6130SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BeamCapacityKbps'
+       *   display name: 'CanonicalTargetId'
        */
-      beamCapacityKbps: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface SubscriberTerminal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +205,39 @@ export interface SubscriberTerminal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IdentityVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      identityVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProvisionedAt'
+       *   display name: 'ReceiptId'
        */
-      provisionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubscriberName'
+       *   display name: 'RepositoryAnchorId'
        */
-      subscriberName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TerminalSerial'
+       *   display name: 'RootCid'
        */
-      terminalSerial: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface SubscriberTerminal extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SubscriberTerminal';
+    rid: 'ri.Isic6130Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SubscriberTerminal = {
+export const Isic6130Receipt = {
   type: 'object',
-  apiName: 'SubscriberTerminal',
+  apiName: 'Isic6130Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SubscriberTerminal',
+    rid: 'ri.Isic6130Receipt',
   },
-} satisfies SubscriberTerminal & { internalDoNotUseMetadata: { rid: string } } as SubscriberTerminal;
+} satisfies Isic6130Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic6130Receipt;

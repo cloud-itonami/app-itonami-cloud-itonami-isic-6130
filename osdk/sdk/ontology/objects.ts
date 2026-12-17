@@ -1,6 +1,6 @@
-export { ItuCoordinationRecord } from './objects/ItuCoordinationRecord.js';
-export { SatelliteOperatingLicense } from './objects/SatelliteOperatingLicense.js';
-export { ServiceSubscription } from './objects/ServiceSubscription.js';
-export { ServiceSuspension } from './objects/ServiceSuspension.js';
-export { SubscriberTerminal } from './objects/SubscriberTerminal.js';
-export { TransponderCapacity } from './objects/TransponderCapacity.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic6130ConceptNode } from './objects/Isic6130ConceptNode.js';
+export { Isic6130CrosswalkEdge } from './objects/Isic6130CrosswalkEdge.js';
+export { Isic6130Receipt } from './objects/Isic6130Receipt.js';
+export { Isic6130SchemeEntry } from './objects/Isic6130SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
